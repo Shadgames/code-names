@@ -129,7 +129,7 @@
   .stage { perspective: 1400px; margin: 18px 0 26px; padding: 0 2vw; }
   #gameScreen { max-width: 1400px; }
   #gameScreen > .info, #gameScreen > .small, #gameScreen > div:first-child { max-width: 760px; margin-left: auto; margin-right: auto; }
-  .board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 18px); padding: clamp(12px, 1.6vw, 24px); border-radius: 20px;
+  .board { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 18px); padding: clamp(12px, 1.6vw, 24px); border-radius: 20px;
     transform: none; transform-style: preserve-3d; transition: transform .3s ease-out;
     background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.03));
     border: 1px solid var(--glass-b); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
@@ -147,7 +147,7 @@
     box-shadow: 0 5px 0 var(--d), 0 9px 14px rgba(0,0,0,.45), inset 0 0 0 2px rgba(255,255,255,.3); }
   .back.red { --c: var(--red); --d: var(--red-d); } .back.blue { --c: var(--blue); --d: var(--blue-d); }
   .back.green { --c: var(--green); --d: var(--green-d); } .back.yellow { --c: var(--yellow); --d: var(--yellow-d); color: #3a2600; text-shadow: none; }
-  .back.neutral { --c: #9aa5b1; --d: #5f6b77; } .back.assassin { --c: #111; --d: #000; box-shadow: 0 5px 0 #000, 0 0 18px rgba(255,0,60,.7), inset 0 0 0 2px #ff2e55; }
+  .back.neutral { --c: #d9bf8c; --d: #9c7f4a; color: #3a2a10; text-shadow: none; } .back.assassin { --c: #111; --d: #000; box-shadow: 0 5px 0 #000, 0 0 18px rgba(255,0,60,.7), inset 0 0 0 2px #ff2e55; }
   /* Leader sees the key: each card fully painted in its team's color */
   .front.key { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.5);
     background: linear-gradient(160deg, color-mix(in srgb, var(--k) 70%, #fff) 0%, var(--k) 70%);
@@ -155,7 +155,7 @@
   .front.key.red { --k: var(--red); --kd: var(--red-d); } .front.key.blue { --k: var(--blue); --kd: var(--blue-d); }
   .front.key.green { --k: var(--green); --kd: var(--green-d); }
   .front.key.yellow { --k: var(--yellow); --kd: var(--yellow-d); color: #3a2600; text-shadow: none; }
-  .front.key.neutral { --k: #9aa5b1; --kd: #5f6b77; }
+  .front.key.neutral { --k: #d9bf8c; --kd: #9c7f4a; color: #3a2a10; text-shadow: none; }
   .front.key.assassin { --k: #111; --kd: #000; background: #111; box-shadow: 0 5px 0 #000, 0 0 18px rgba(255,0,60,.7), inset 0 0 0 2px #ff2e55; }
   /* Already picked cards (leader view): faded and crossed out */
   .card.done .back { opacity: .4; text-decoration: line-through; }
@@ -211,6 +211,49 @@
   .code { font-family: "Lilita One", "Rubik", sans-serif; font-size: 40px; letter-spacing: 6px; text-shadow: 0 3px 0 rgba(0,0,0,.4); }
   @media (max-width: 380px) { .face { font-size: 10px; } .face.long { font-size: 9px; } .face.xlong { font-size: 7.5px; } .card { height: 56px; } h1 { font-size: 36px; } }
   @media (prefers-reduced-motion: reduce) { .floater, .orb, h1, .card.clickable .inner { animation: none !important; } }
+
+  /* ===== WAITING / HYPE SCREEN (host shows it on the big screen before the game) ===== */
+  #hype { position: fixed; inset: 0; z-index: 8; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 40%, #2a1466 0%, #0b0820 70%); animation: hypeIn .6s ease; }
+  @keyframes hypeIn { from { opacity: 0; transform: scale(1.05); } }
+  #hype .beams { position: absolute; width: 240vmax; height: 240vmax; left: 50%; top: 42%; transform: translate(-50%,-50%);
+    background: conic-gradient(from 0deg, rgba(255,71,87,.20) 0 12deg, transparent 12deg 45deg, rgba(46,134,255,.20) 45deg 57deg, transparent 57deg 90deg,
+      rgba(29,209,161,.20) 90deg 102deg, transparent 102deg 135deg, rgba(254,202,87,.20) 135deg 147deg, transparent 147deg 180deg,
+      rgba(255,71,87,.20) 180deg 192deg, transparent 192deg 225deg, rgba(46,134,255,.20) 225deg 237deg, transparent 237deg 270deg,
+      rgba(29,209,161,.20) 270deg 282deg, transparent 282deg 315deg, rgba(254,202,87,.20) 315deg 327deg, transparent 327deg 360deg);
+    animation: spin 24s linear infinite; }
+  @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+  #hype .fly { position: absolute; width: clamp(40px,5vw,80px); height: clamp(54px,6.6vw,106px); border-radius: 10px; opacity: .5;
+    box-shadow: 0 0 20px rgba(255,255,255,.25), inset 0 0 0 2px rgba(255,255,255,.4); animation: floatUp linear infinite; }
+  #hype .inner { position: relative; width: min(1300px, 94vw); }
+  #hype .tiles { display: flex; justify-content: center; gap: clamp(4px, .8vw, 14px); perspective: 900px; margin-bottom: 1.2vh; }
+  #hype .tile { width: clamp(34px, 8.4vw, 120px); height: clamp(46px, 11vw, 160px); border-radius: clamp(8px,1vw,16px); display: flex; align-items: center; justify-content: center;
+    font-family: "Lilita One", "Rubik", sans-serif; font-size: clamp(28px, 7vw, 108px); color: #fff; text-shadow: 0 4px 0 rgba(0,0,0,.3);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c) 70%); box-shadow: 0 8px 0 var(--d), 0 18px 30px rgba(0,0,0,.5);
+    animation: tileFlip 6s ease-in-out infinite; animation-delay: calc(var(--i) * .12s); transform-style: preserve-3d; }
+  @keyframes tileFlip { 0%, 70%, 100% { transform: rotateX(0) translateY(0); } 76% { transform: rotateX(180deg) translateY(-14px); } 82% { transform: rotateX(360deg) translateY(0); } 88% { transform: translateY(-10px); } 94% { transform: translateY(0); } }
+  #hype .tag { font-weight: 800; letter-spacing: clamp(4px, 1vw, 14px); font-size: clamp(14px, 2vw, 30px); color: rgba(255,255,255,.75); }
+  #hype .tease { height: clamp(40px, 6vw, 84px); margin: 1.6vh 0 1vh; font-family: "Lilita One", "Rubik", sans-serif; font-size: clamp(26px, 4.6vw, 70px); color: #feca57;
+    text-shadow: 0 4px 0 rgba(0,0,0,.4), 0 0 30px rgba(254,202,87,.45); }
+  #hype .tease span { display: inline-block; animation: teaseIn 3.5s ease both; }
+  @keyframes teaseIn { 0% { opacity: 0; transform: translateY(30px) scale(.7); } 12% { opacity: 1; transform: none; } 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-20px) scale(1.1); } }
+  #hype .join { display: inline-flex; align-items: center; gap: clamp(10px, 2vw, 30px); padding: clamp(10px,1.6vw,22px) clamp(18px,3vw,46px); border-radius: 26px;
+    background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.25); backdrop-filter: blur(10px); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(255,255,255,.06), 0 0 50px rgba(167,139,250,.5); } }
+  #hype .join .l { font-weight: 800; font-size: clamp(14px, 2vw, 30px); color: rgba(255,255,255,.8); text-align: left; line-height: 1.2; }
+  #hype .join .c { font-family: "Lilita One", "Rubik", sans-serif; font-size: clamp(44px, 8vw, 130px); letter-spacing: clamp(6px, 1.2vw, 20px); line-height: 1; text-shadow: 0 5px 0 rgba(0,0,0,.4); }
+  #hype .count { margin-top: 2vh; font-weight: 800; font-size: clamp(16px, 2.4vw, 36px); }
+  #hype .count b { font-family: "Lilita One", "Rubik", sans-serif; font-size: 1.6em; color: #1dd1a1; display: inline-block; }
+  #hype .count b.bump { animation: bump .5s ease; }
+  @keyframes bump { 40% { transform: scale(1.6); } }
+  #hype .names { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 1.4vh auto 0; max-width: 1100px; max-height: 22vh; overflow: hidden; }
+  #hype .chip { padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: clamp(13px, 1.5vw, 22px); background: var(--c, rgba(255,255,255,.18)); color: #fff;
+    box-shadow: 0 4px 0 rgba(0,0,0,.35); animation: chipIn .6s cubic-bezier(.3,1.6,.5,1) both; }
+  #hype .chip.yellow { color: #3a2600; }
+  @keyframes chipIn { from { opacity: 0; transform: scale(.2) rotate(-12deg); } }
+  #hype .btns { margin-top: 2.4vh; }
+  #hype .btns button { width: auto; max-width: none; font-size: clamp(16px, 2vw, 28px); padding: 14px 34px; }
+  #hype .msg { min-height: 1.2em; color: #ffd166; font-weight: 700; font-size: clamp(13px, 1.4vw, 20px); }
 </style>
 </head>
 <body>
@@ -502,6 +545,7 @@ const WORDS = ["OCEAN","SEA","BEACH","WAVE","SAND","SHELL","FISH","SHARK","WHALE
  
 const TEAMS = ["red", "blue", "green", "yellow"];
 const CARDS_PER_TEAM = 6;
+const BOARD_SIZE = 30;   // 6 per team x 4 + 1 assassin + 5 neutral
  
 // ===== LOCAL STATE =====
 let myId = localStorage.getItem("cn_id");
@@ -607,6 +651,65 @@ function enterRoom(code) {
   });
 }
  
+
+// ===== WAITING / HYPE SCREEN =====
+const TEASERS = ["4 teams. 1 winner.", "Find your 6 agents first!", "Watch out for the ASSASSIN ☠", "Beige cards end your turn...", "One word. One number. Big brain.", "Who will win tonight?", "Get your team ready!"];
+let hypeOn = false, hypeTimer = null, hypeCount = -1, hypeNames = new Set();
+window.openHype = function () {
+  hypeOn = true; hypeCount = -1; hypeNames = new Set();
+  let o = document.getElementById("hype");
+  if (!o) { o = document.createElement("div"); o.id = "hype"; document.body.appendChild(o); }
+  const cols = [["var(--red)","var(--red-d)"],["var(--blue)","var(--blue-d)"],["var(--green)","var(--green-d)"],["var(--yellow)","var(--yellow-d)"]];
+  let fly = "";
+  for (let i = 0; i < 14; i++) {
+    const c = cols[i % 4][0];
+    fly += "<div class='fly' style='left:" + (Math.random() * 96) + "%;background:" + c + ";animation-duration:" + (10 + Math.random() * 12) + "s;animation-delay:-" + (Math.random() * 20) + "s;--dx:" + (Math.random() * 200 - 100) + "px'></div>";
+  }
+  const tiles = "CODENAMES".split("").map((ch, i) => "<div class='tile' style='--i:" + i + ";--c:" + cols[i % 4][0] + ";--d:" + cols[i % 4][1] + "'>" + ch + "</div>").join("");
+  o.innerHTML = "<div class='beams'></div>" + fly +
+    "<div class='inner'>" +
+      "<div class='tiles'>" + tiles + "</div>" +
+      "<div class='tag'>4 TEAMS EDITION</div>" +
+      "<div class='tease' id='hypeTease'></div>" +
+      "<div class='join'><div class='l'>JOIN NOW<br>ROOM CODE</div><div class='c'>" + esc(roomCode) + "</div></div>" +
+      "<div class='count' id='hypeCount'></div>" +
+      "<div class='names' id='hypeNames'></div>" +
+      "<div class='btns'><div class='msg' id='hypeMsg'></div>" +
+        "<button class='big green' onclick='startGame()'>▶ START GAME</button>" +
+        "<button class='gray' onclick='closeHype()'>✕ Back to lobby</button></div>" +
+    "</div>";
+  let k = 0;
+  const tease = () => { const t = document.getElementById("hypeTease"); if (t) t.innerHTML = "<span>" + esc(TEASERS[k++ % TEASERS.length]) + "</span>"; };
+  tease(); clearInterval(hypeTimer); hypeTimer = setInterval(tease, 3500);
+  updateHype();
+};
+window.closeHype = function () {
+  hypeOn = false; clearInterval(hypeTimer);
+  const o = document.getElementById("hype"); if (o) o.remove();
+};
+function updateHype() {
+  if (!hypeOn || !roomData) return;
+  const players = roomData.players || {};
+  const ids = Object.keys(players);
+  const c = document.getElementById("hypeCount");
+  if (c && ids.length !== hypeCount) {
+    if (hypeCount >= 0 && ids.length > hypeCount && audioCtx) { tone(660, 0, .12, "triangle", .25); tone(990, .1, .18, "triangle", .25); }
+    hypeCount = ids.length;
+    c.innerHTML = "<b class='bump'>" + ids.length + "</b> " + (ids.length === 1 ? "agent" : "agents") + " ready";
+  }
+  const box = document.getElementById("hypeNames");
+  if (box) {
+    let html = "";
+    ids.forEach(id => {
+      const p = players[id], t = p.team || "";
+      const isNew = !hypeNames.has(id + t);
+      html += "<span class='chip " + t + "' style='" + (t ? "--c:var(--" + t + ");" : "") + (isNew ? "" : "animation:none") + "'>" + (p.role === "leader" ? "★ " : "") + esc(p.name) + "</span>";
+    });
+    hypeNames = new Set(ids.map(id => id + (players[id].team || "")));
+    box.innerHTML = html;
+  }
+}
+
 // ===== LOBBY =====
 window.pickTeam = async function (team) {
   await update(ref(db, "rooms/" + roomCode + "/players/" + myId), { team: team, role: "player" });
@@ -637,6 +740,8 @@ function renderLobby() {
   if (roomData.host === myId) {
     html += "<button class='big yellow' style='font-size:20px' onclick='testGame()'>🧪 TEST ALONE</button>" +
       "<div class='small'>Play every team by yourself to check the cards, sounds and timers.</div>";
+    html += "<button class='big' style='font-size:20px;--c:#ff3f8e;--d:#a51d5a' onclick='openHype()'>📺 WAITING SCREEN</button>" +
+      "<div class='small'>Show it on the big screen while people join. Start the game from there.</div>";
   }
   html += "<div class='info'><span class='small'>ROOM CODE</span><div class='code'>" + roomCode + "</div><span class='small'>Share this code with your friends</span></div>";
   html += "<div class='info'><span class='small'>Pick your team</span><br>";
@@ -676,10 +781,11 @@ function renderLobby() {
     html += "<div class='small'>Waiting for the host to start the game...</div>";
   }
   document.getElementById("lobbyScreen").innerHTML = html;
+  updateHype();
 }
  
-// A fresh board: 25 random words out of the big list, 6 per team, 1 assassin
-// Pick 25 words: 5 themes x 4 related words + 5 random words.
+// A fresh board: 30 words (6 columns x 5 rows): 6 per team, 5 neutral (beige), 1 assassin
+// Pick 30 words: 5 themes x 4 related words + 10 random words.
 // Related words are spread over different teams, so a hint like SEA is not too obvious.
 function pickBoard() {
   const used = new Set(), groups = [];
@@ -687,13 +793,13 @@ function pickBoard() {
     const g = shuffle(THEMES[name]).filter(w => !used.has(w)).slice(0, 4);
     g.forEach(w => used.add(w)); groups.push(g);
   }
-  const extra = shuffle(WORDS).filter(w => !used.has(w)).slice(0, 25 - used.size);
+  const extra = shuffle(WORDS).filter(w => !used.has(w)).slice(0, BOARD_SIZE - used.size);
   extra.forEach(w => used.add(w));
   const words = [...used];
   const colors = [];
   TEAMS.forEach(t => { for (let i = 0; i < CARDS_PER_TEAM; i++) colors.push(t); });
   colors.push("assassin");
-  while (colors.length < 25) colors.push("neutral");
+  while (colors.length < BOARD_SIZE) colors.push("neutral");
   let key;
   for (let tries = 0; tries < 200; tries++) {
     key = shuffle(colors);
@@ -735,6 +841,8 @@ window.startGame = async function () {
     if (!hasLeader || !hasPlayer) {
       const m = document.getElementById("startMsg");
       if (m) m.textContent = "Each team needs a leader and at least one player (check " + teamLabel(t) + "). To try it alone, press TEST ALONE.";
+      const hm = document.getElementById("hypeMsg");
+      if (hm) hm.textContent = "Each team needs a leader and at least one player (check " + teamLabel(t) + ").";
       return;
     }
   }
@@ -1059,6 +1167,7 @@ window.addEventListener("resize", fitWords);
  
 function render() {
   if (roomData.phase === "game" && roomData.cards) {
+    if (hypeOn) closeHype();
     renderGame();
     showWinner();
   } else {
