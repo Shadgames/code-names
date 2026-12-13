@@ -246,11 +246,13 @@
   #hype .count b { font-family: "Lilita One", "Rubik", sans-serif; font-size: 1.6em; color: #1dd1a1; display: inline-block; }
   #hype .count b.bump { animation: bump .5s ease; }
   @keyframes bump { 40% { transform: scale(1.6); } }
-  #hype .names { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 1.4vh auto 0; max-width: 1100px; max-height: 22vh; overflow: hidden; }
+  #hype .names { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 22px 34px; margin: 1.4vh auto 0; padding: 18px; max-width: 1200px; max-height: 26vh; overflow: hidden; }
   #hype .chip { padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: clamp(13px, 1.5vw, 22px); background: var(--c, rgba(255,255,255,.18)); color: #fff;
     box-shadow: 0 4px 0 rgba(0,0,0,.35); animation: chipIn .6s cubic-bezier(.3,1.6,.5,1) both; }
   #hype .chip.yellow { color: #3a2600; }
   @keyframes chipIn { from { opacity: 0; transform: scale(.2) rotate(-12deg); } }
+  @keyframes wander { 0% { transform: translate(0,0) rotate(0); } 50% { transform: translate(calc(var(--wx) * -.6), calc(var(--wy) * .5)) rotate(calc(var(--wr) * -1)); } 100% { transform: translate(var(--wx), var(--wy)) rotate(var(--wr)); } }
+  #hype .chip.lead { font-size: clamp(20px, 2.6vw, 40px); padding: 10px 24px; box-shadow: 0 6px 0 rgba(0,0,0,.35), 0 0 26px var(--c, #fff); border: 3px solid rgba(255,255,255,.85); }
   #hype .btns { margin-top: 2.4vh; }
   #hype .btns button { width: auto; max-width: none; font-size: clamp(16px, 2vw, 28px); padding: 14px 34px; }
   #hype .msg { min-height: 1.2em; color: #ffd166; font-weight: 700; font-size: clamp(13px, 1.4vw, 20px); }
@@ -713,7 +715,10 @@ function updateHype() {
     ids.forEach(id => {
       const p = players[id], t = p.team || "";
       const isNew = !hypeNames.has(id + t);
-      html += "<span class='chip " + t + "' style='" + (t ? "--c:var(--" + t + ");" : "") + (isNew ? "" : "animation:none") + "'>" + (p.role === "leader" ? "★ " : "") + esc(p.name) + "</span>";
+      let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) % 997;
+      const lead = p.role === "leader";
+      const anim = (isNew ? "chipIn .6s cubic-bezier(.3,1.6,.5,1) both, " : "") + "wander " + (2.6 + (h % 17) / 10) + "s ease-in-out " + (-(h % 23) / 10) + "s infinite alternate";
+      html += "<span class='chip " + t + (lead ? " lead" : "") + "' style='" + (t ? "--c:var(--" + t + ");" : "") + "--wx:" + ((h % 2 ? 1 : -1) * (6 + h % 9)) + "px;--wy:" + (-(8 + h % 12)) + "px;--wr:" + ((h % 3) - 1) * 6 + "deg;animation:" + anim + "'>" + (lead ? "🕵️ " : "") + esc(p.name) + "</span>";
     });
     hypeNames = new Set(ids.map(id => id + (players[id].team || "")));
     box.innerHTML = html;
@@ -1052,12 +1057,13 @@ function renderGame() {
       "<button class='green' style='font-size:14px;padding:9px 14px' onclick='newGame()'>↻ New Game</button></div>";
   }
   if (me.testing) {
+    html += "<div class='youare " + me.team + "'>You are <b>" + esc(me.name) + "</b> — " + teamLabel(me.team).toUpperCase() + " " + (testRole === "leader" ? "LEADER 🕵️" : "PLAYER") + "</div>";
     html += "<div class='info' style='padding:8px'><span class='small'>🧪 TEST MODE — tap any card to try it. View as:</span><br>" +
       "<button class='" + (testRole === "leader" ? "" : "gray") + "' style='font-size:14px;padding:8px 14px' onclick=\"setTestRole('leader')\">Leader</button>" +
       "<button class='" + (testRole === "player" ? "" : "gray") + "' style='font-size:14px;padding:8px 14px' onclick=\"setTestRole('player')\">Player</button></div>";
   } else {
     html += "<div class='youare" + (me.team ? " " + me.team : "") + "'>You are <b>" + esc(me.name) + "</b> — " +
-      (me.team ? teamLabel(me.team).toUpperCase() + " " + (isLeader ? "LEADER ★" : "PLAYER") : "watching") + "</div>";
+      (me.team ? teamLabel(me.team).toUpperCase() + " " + (isLeader ? "LEADER 🕵️" : "PLAYER") : "watching") + "</div>";
   }
  
   // Scores: cards left per team
