@@ -273,6 +273,20 @@
   .code, #hype .join .c, #codeInput { font-family: "Lilita One", "Cairo", sans-serif !important; direction: ltr; }
   #hype .tile { font-size: clamp(30px, 7.4vw, 112px); padding-bottom: .12em; }
   .nextTeamBtn { --c: #ff9f1a; --d: #b86b00; font-size: clamp(16px, 2vw, 22px); padding: 12px 22px; }
+  #helpBtn { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); right: calc(14px + env(safe-area-inset-right, 0px)); z-index: 8;
+    --c: #ff9f1a; --d: #b86b00; font-size: clamp(15px, 1.6vw, 20px); padding: 12px 18px; border-radius: 16px; }
+  #helpBox { position: fixed; inset: 0; z-index: 9; background: rgba(5,4,20,.86); backdrop-filter: blur(6px); overflow-y: auto; padding: 18px 14px 40px; }
+  #helpBox[hidden] { display: none; }
+  #helpBox .panel { max-width: 900px; margin: 0 auto; background: #191338; border: 2px solid rgba(255,255,255,.18); border-radius: 22px; padding: 18px clamp(14px,3vw,32px) 26px; text-align: right; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+  #helpBox .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  #helpBox h2 { font-family: "Lalezar", "Cairo", sans-serif; font-weight: 400; font-size: clamp(30px, 4.6vw, 50px); margin: 0; }
+  #helpBox h3 { font-family: "Lalezar", "Cairo", sans-serif; font-weight: 400; font-size: clamp(22px, 2.8vw, 30px); margin: 22px 0 6px; color: #feca57; }
+  #helpBox p, #helpBox li { font-size: clamp(16px, 1.7vw, 20px); line-height: 1.8; }
+  #helpBox ul, #helpBox ol { padding-inline-start: 1.3em; margin: 4px 0; }
+  #helpBox video { width: 100%; border-radius: 16px; background: #000; margin-top: 12px; display: block; }
+  #helpBox .vnote { font-size: 14px; opacity: .7; }
+  #helpBox .dot { display: inline-block; width: 1em; height: 1em; border-radius: 4px; vertical-align: -0.15em; margin-inline-end: .3em; }
+  #helpBox .closeBtn { --c: #6b6f86; --d: #3f4257; font-size: 18px; padding: 10px 18px; }
 </style>
 </head>
 <body>
@@ -285,6 +299,63 @@
 <h1>كود نيمز</h1>
 <div class="subtitle">٤ فرق</div>
  
+<button id="helpBtn" onclick="openHelp()">📖 طريقة اللعب</button>
+<div id="helpBox" hidden onclick="if(event.target===this)closeHelp()">
+  <div class="panel">
+    <div class="top"><h2>📖 طريقة اللعب</h2><button class="closeBtn" onclick="closeHelp()">✕ إغلاق</button></div>
+    <video id="helpVideo" controls playsinline preload="metadata" src="how-to-play.mp4"></video>
+    <div class="vnote">فيديو شرح اللعبة (بالإنجليزي)</div>
+
+    <h3>🎯 فكرة اللعبة</h3>
+    <p>٤ فرق تتنافس: <b style="color:var(--red)">الأحمر</b> و<b style="color:var(--blue)">الأزرق</b> و<b style="color:var(--green)">الأخضر</b> و<b style="color:var(--yellow)">الأصفر</b>. كل فريق عنده ٦ كلمات سرية مخبية في اللوحة، والفريق اللي يلقى كلماته الست أول هو الفايز.</p>
+
+    <h3>👥 الفرق</h3>
+    <ul>
+      <li>كل فريق فيه <b>قائد 🕵️</b> واحد، والباقين <b>لاعبين</b>.</li>
+      <li>القائد يشوف ألوان كل الكروت، واللاعبين يشوفون الكلمات بس.</li>
+      <li>كل فريق يحتاج قائد ولاعب واحد على الأقل عشان تبدأ اللعبة.</li>
+    </ul>
+
+    <h3>🃏 اللوحة: ٣٠ كرت</h3>
+    <ul>
+      <li><span class="dot" style="background:var(--red)"></span><span class="dot" style="background:var(--blue)"></span><span class="dot" style="background:var(--green)"></span><span class="dot" style="background:var(--yellow)"></span> ٦ كروت لكل فريق (٢٤ كرت).</li>
+      <li><span class="dot" style="background:#ece2cc"></span> ٥ كروت بيج محايدة: ما تفيد أحد، وتخلص دوركم.</li>
+      <li><span class="dot" style="background:#111;box-shadow:0 0 0 2px #ff2e55"></span> كرت واحد للقاتل ☠: اللي يختاره يطلع فريقه من اللعبة!</li>
+    </ul>
+
+    <h3>🔄 كيف يمشي الدور</h3>
+    <ol>
+      <li>القائد يكتب <b>تلميح بكلمة وحدة</b> و<b>رقم</b>. الرقم يعني كم كلمة في اللوحة لها علاقة بالتلميح. مثال: <b>بحر 3</b> ← سمك، قارب، موج. القائد ما عنده وقت محدد.</li>
+      <li>بعد التلميح، الفريق عنده <b>٣٥ ثانية</b> يخمنون ويضغطون على الكروت.</li>
+      <li>يقدرون يخمنون لين <b>الرقم + ١</b> كرت.</li>
+      <li>ممنوع يكون التلميح كلمة موجودة في اللوحة، وممنوع القائد يأشر أو يلمّح بغير الكلمة والرقم.</li>
+    </ol>
+
+    <h3>🎲 وش يصير لما تضغطون كرت؟</h3>
+    <ul>
+      <li>✅ <b>لون فريقكم:</b> نقطة لكم، وتكملون تخمين.</li>
+      <li>🟫 <b>بيج محايد:</b> يخلص دوركم.</li>
+      <li>🎨 <b>لون فريق ثاني:</b> نقطة لهم، والدور يروح لهم.</li>
+      <li>☠ <b>القاتل:</b> فريقكم يطلع من اللعبة.</li>
+      <li>⏱ لو خلص الوقت، الدور يروح للفريق اللي بعدكم. وتقدرون تضغطون <b>إنهاء الدور</b> متى ما تبون.</li>
+    </ul>
+
+    <h3>🏆 الفوز</h3>
+    <ul>
+      <li>أول فريق يلقى كلماته الست يفوز.</li>
+      <li>أو آخر فريق يبقى في اللعبة بعد ما الباقين يطلعون بسبب القاتل.</li>
+    </ul>
+
+    <h3>🎮 أزرار المضيف</h3>
+    <ul>
+      <li><b>📺 شاشة الانتظار:</b> اعرضها على الشاشة الكبيرة وقت ما الناس يدخلون بالكود.</li>
+      <li><b>⏭ الفريق التالي:</b> ينقل الدور للفريق اللي بعده.</li>
+      <li><b>↻ لعبة جديدة:</b> لوحة جديدة بنفس الفرق، و<b>↩ اللوبي</b> يرجعكم لاختيار الفرق.</li>
+      <li><b>🧪 جرّب لحالك:</b> تجرب اللعبة كلها بنفسك قبل الفعالية.</li>
+    </ul>
+  </div>
+</div>
+
 <!-- Screen 1: Home -->
 <div id="homeScreen" class="screen active">
   <div class="info">
@@ -747,6 +818,14 @@ function enterRoom(code) {
   });
 }
  
+
+// ===== HOW TO PLAY PANEL =====
+window.openHelp = function () { document.getElementById("helpBox").hidden = false; };
+window.closeHelp = function () {
+  document.getElementById("helpBox").hidden = true;
+  const v = document.getElementById("helpVideo"); if (v) v.pause();
+};
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeHelp(); });
 
 // ===== WAITING / HYPE SCREEN =====
 const TEASERS = ["٤ فرق.. وفائز واحد!", "مين يلقى كلماته الست أول؟", "انتبهوا من القاتل ☠", "الكرت البيج يخلص دوركم...", "كلمة وحدة.. ورقم واحد.. ومخ كبير!", "مين بيفوز الليلة؟", "جهّزوا فرقكم!"];
